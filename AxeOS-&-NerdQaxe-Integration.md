@@ -34,3 +34,36 @@ ________________________________________
 •	"Request Denied": Usually means the miner is under heavy load or the API port is blocked by a firewall.
 •	"JSON Parse Error": Occurs if the miner is running a non-standard or highly outdated firmware version. BLSIC is tested against AxeOS 2.1+.
 ________________________________________
+
+Wiki Page: [Economic Ledger & ROI]
+The Ledger (Section 11.0) is BLSIC’s financial engine. It moves beyond simple hashrate monitoring to provide a professional-grade Profit & Loss (P&L) statement for your swarm. By grounding the "Lottery" in real-world UK costs, it helps you manage your mining operation as a disciplined investment.
+________________________________________
+💷 The GBP (£) Standard
+BLSIC is hardcoded to prioritize the British Pound. All incoming data from crypto price APIs and all user-entered costs are processed through a GBP lens to ensure accuracy for UK-based operators.
+________________________________________
+🔌 Tracking the "Daily Burn" (OpEx)
+Operational Expenditure (OpEx) is the ongoing cost of keeping your miners running. BLSIC calculates this with surgical precision:
+1.	User-Defined Rate: On your first run, you enter your electricity cost per kWh (e.g., 0.24 or 0.28).
+2.	Live Power Draw: The script pulls the actual wattage (W) from each Bitaxe and NerdQaxe API.
+3.	The Calculation: 
+$$Daily Cost = \left( \frac{\text{Total Watts}}{1000} \right) \times 24 \text{ hours} \times \text{Electric Rate}$$
+4.	The Ledger View: This is displayed as your "Daily Burn"—the literal cost of your "Lottery Tickets" for that 24-hour period.
+________________________________________
+🏗️ Capital Expenditure (CapEx)
+To understand your true Return on Investment (ROI), you must account for the cost of the hardware itself.
+•	Initial Setup: During "The Hunt," when a new miner is discovered, the script prompts you to enter its purchase price in GBP.
+•	The "Break-Even" Goal: The Ledger tracks your cumulative mining rewards (if any) against this total hardware cost, providing a "Days to ROI" estimate.
+________________________________________
+📈 Live Market Integration
+The Ledger doesn't guess your revenue. It connects to external APIs (Blockchain.info / CoinGecko) to pull:
+•	Live BTC/GBP Price: Used to value your potential block reward.
+•	Network Difficulty: Used to calculate the current "Value per TH/s" in the global market.
+________________________________________
+🛡️ Financial Safety & Amperage
+The Ledger also acts as a safety monitor. By pulling the Voltage (V) and Current (A) from the hardware APIs, the grid displays the power health of each unit. If a Bitaxe is drawing abnormal amperage relative to its hashrate, the Ledger logic identifies it as an efficiency leak, allowing you to tune your hardware for a better "Burn to Hash" ratio.
+________________________________________
+📊 Understanding the Ledger UI
+•	GROSS: The total value of the Bitcoin your swarm could have mined based on statistical averages.
+•	BURN: Your total electricity cost for the current session.
+•	NET: Your current session "Profit/Loss" (Gross minus Burn).
+Developer Note: In solo mining, your "Net" will often be negative (The Burn). This represents the cost of your "Lottery Tickets." The Ledger is there to help you track exactly how much you are spending to "Chase the Dream."
